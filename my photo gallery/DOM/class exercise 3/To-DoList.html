@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>To-Do List</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="head">
+                <h1><i class="fa-solid fa-check-circle"></i>MY to do list</h1>
+            </div>
+            <div id="te">
+                <input type="text" placeholder="What needs to be done" class="text">
+                <button class="btn"><i class="fas fa-plus" color="white"></i></button>
+            </div>
+            <div class="filters">
+                <button class="filterBtn active" data-filter="all">All</button>
+                <button class="filterBtn" data-filter="active">Active</button>
+                <button class="filterBtn" data-filter="completed">Completed</button>
+            </div>
+            <div>
+                <ul class="taskList">
+                    <!--<li><input type="checkbox"><span><i class="delete-btn"></span></li>< -->
+                </ul>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Palindrome Checker</title>
+
+        <style>
+
+            body{
+                font-family: Arial, sans-serif;
+                background:#f4f6fb;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+            }
+
+            .container{
+                background:white;
+                width:500px;
+                padding:30px;
+                border-radius:12px;
+                box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            h1{
+                text-align:center;
+                color:#2d3a4b;
+            }
+
+            p{
+                text-align:center;
+                color:#666;
+                /*margin-bottom:20px;*/
+            }
+
+            .input-box{
+                display:flex;
+                margin-bottom:20px;
+            }
+
+            input{
+                flex:1;
+                padding:12px;
+                border:1px solid #ccc;
+                border-radius:8px 0 0 8px;
+                /*outline:none;*/
+            }
+
+            button{
+                padding:12px 20px;
+                border:none;
+                background:#3b82f6;
+                color:white;
+                border-radius:0 8px 8px 0;
+                cursor:pointer;
+            }
+
+            button:hover{
+                background:#2563eb;
+            }
+
+            .result{
+                margin-top:15px;
+                font-weight:bold;
+                text-align:center;
+                font-size: 18px;    /*add*/
+            }
+
+            .examples{
+                background:#f1f5fb;
+                padding:15px;
+                margin-top:25px;
+                border-radius:10px;
+            }
+
+            .examples h3{
+                color:#3b82f6;
+            }
+
+            ul{
+                margin-top:10px;
+            }
+
+            .steps{
+                display: none;
+                margin: top 20px;
+                background:#f1f5fb;
+                padding:15px;
+                border-radius:10px; 
+                max-height:150px;
+                overflow:auto;
+            }
+
+            .steps h3{
+                color:#3b82f6;
+            }
+
+            .step{
+                margin:5px 0;
+            }
+
+            .correct{
+                color:green;
+            }
+
+            .wrong{
+                color:red;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <h1>Palindrome Checker</h1>
+
+            <p>
+            A palindrome is a word, phrase, number, or sequence that reads the same backward as forward
+            (ignoring spaces, punctuation, and capitalization).
+            </p>
+
+            <div class="input-box">
+                <input type="text" id="textInput" placeholder="Enter a word or phrase...">
+                <button onclick="checkPalindrome()">Check</button>
+            </div>
+
+            <div class="result" id="result"></div>
+
+            <div class="examples">
+                <h3>Examples of palindromes:</h3>
+
+                <ul>
+                    <li>racecar</li>
+                    <li>madam</li>
+                    <li>A man, a plan, a canal: Panama</li>
+                    <li>Taco cat</li>
+                </ul>
+
+            </div>
+
+            <div class="steps" id="steps"></div>
+
+            <div class="steps">
+                <h3>Step-by-Step Comparison:</h3>
+                <div id="stepsOutput"></div>
+                </div>
+
+        </div>
+
+        <script>
+           function checkPalindrome(){
+                let text=document.getElementById("textInput").value;
+
+                let cleanText=text
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g,'');
+
+                let reversed=cleanText
+                .split('')
+                .reverse()
+                .join('');
+
+                let result=document.getElementById("result");
+
+                let stepsBox=document.getElementById("steps");
+
+                let stepsOutput=document.getElementById("stepsOutput");
+
+                stepsOutput.innerHTML="";
+
+                /* if palindrome */
+
+                if(cleanText===reversed){
+
+                    result.innerHTML=
+                    "🎉 '"+text+"' is a Palindrome";
+
+                    result.style.background="#fecaca";
+
+                    stepsBox.style.display="none";   // hide steps
+
+                }
+
+                    /* if not palindrome */
+
+                else{
+
+                    result.innerHTML=
+                    "❌ '"+text+"' is NOT a Palindrome";
+
+                    result.style.background="#e5e7eb";
+
+                    stepsBox.style.display="block";   // show steps
+
+                    /* show step comparison */
+
+                    for(let i=0;i<cleanText.length/2;i++){
+
+                        let start=cleanText[i];
+
+                        let end=cleanText[cleanText.length-1-i];
+
+                        let step=document.createElement("div");
+
+                        if(start===end){
+
+                            step.innerHTML=
+                            "Step "+(i+1)+": '"+start+"' = '"+end+"' ✔";
+
+                            step.classList.add("correct");
+
+                        }
+                        else{
+
+                            step.innerHTML=
+                            "Step "+(i+1)+": '"+start+"' ≠ '"+end+"' ✘";
+
+                            step.classList.add("wrong");
+
+                        }
+
+                        stepsOutput.appendChild(step);
+
+                    }
+
+                }
+
+            }
+
+        </script>
+
+    </body>
+</html>

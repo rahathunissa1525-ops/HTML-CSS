@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>DOM Practice</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            /* General styling */
+            body {
+                font-family: 'Arial', sans-serif;
+                margin: 20px;
+            }
+
+            .note{
+                font-style: italic;
+            }
+            /* Table styling */
+            table {
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            td {
+                padding: 10px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- 1. Change Text and Style -->
+        <h1 id="mainHeading">Hello</h1>
+        <p id="para">This is a paragraph
+        </p>
+        <!-- 2. innerHTML -->
+        <p id="info">This is a normal text.</p>
+        <!-- 3. Multiple Elements -->
+        <p class="note">Note 1</p>
+        <p class="note">Note 2</p>
+        <!-- 4. Add a new paragraph -->
+        <div id="container">
+            <p>This is the original paragraph.</p>
+        </div>
+        <!-- 5. Change Image source -->
+        <img id="myImage" src="imag1.jpeg" alt="Old Image" width="200">
+        <!-- 6. innerHTML, innerText, textContent -->
+        <h1 id="main-heading">Welcome to DOM</h1>
+        <p class="description">Learning DOM is fun!</p>
+        <button>Click me</button>
+        <button>Don't click me</button>
+        <div><span style="display:none">This is a span inside a div</span></div>
+        
+
+        <script>
+            // 1. Change Text and Style 
+            document.getElementById("mainHeading").innerText="Welcome to DOM!";
+            document.getElementById("para").style.color = "green";
+
+            // 2. innerHTML 
+            document.getElementById("info").innerHTML= "<strong>This is bold text now!</strong>";
+
+            // 3. Multiple Elements
+            let notes= document.getElementsByClassName("note");
+            for (let i = 0; i < notes.length; i++) {
+             notes[i].style.fontStyle = "italic";
+            }
+
+            // 4. Add a new paragraph
+            let newPara = document.createElement("p");
+            newPara.innerText = "This paragraph was added using JavaScript!";
+            document.getElementById("container").appendChild(newPara);
+
+            // 5.Change Image source
+            document.getElementById("myImage").src="img2.jpeg";
+
+            // 6. innerHTML, innerText, textContent
+            //h1
+            let heading=document.getElementById("mainHeading");
+            console.log(heading.innerText);
+            heading.innerHTML = 'Welcome <span>Student</span>';
+
+            // paragraph
+            let desc = document.getElementsByClassName("description")[0];
+            desc.textContent = "DOM is powerful";
+            desc.style.color = "blue";
+
+            //buttons
+            let buttons = document.querySelectorAll("button");
+            buttons[1].innerText = "Clicked!";
+
+            //span
+            let span=document.querySelector("div span");
+            console.log("innerText:",span.innerText);
+            console.log("textContent:",span.textContent);
+
+            //Generate a 5x5 Table
+            let table=document.createElement("table");
+            table.border="1";
+            for (let i=1; i<=5; i++){
+                let row = document.createElement("tr");
+
+                for (let j=1; j<=5; j++){
+                    let cell = document.createElement("td");
+                    cell.innerText = j;
+                    row.appendChild(cell);
+                }
+                table.appendChild(row);
+            }
+            document.body.appendChild(table);
+        </script>
+    </body>
+</html>
